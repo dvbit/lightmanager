@@ -1,0 +1,219 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Seleccionar área",
+        "description": "Elige el área a automatizar y un nombre para mostrar opcional.",
+        "data": { "area_id": "Área", "name": "Nombre para mostrar" }
+      },
+      "sensors": {
+        "title": "Sensores",
+        "description": "Selecciona los sensores de movimiento, presencia e iluminancia de esta área.",
+        "data": {
+          "motion_sensors": "Sensores de movimiento",
+          "occupancy_sensor": "Sensor de presencia",
+          "lux_sensor": "Sensor de iluminancia (lux)"
+        }
+      },
+      "actuators": {
+        "title": "Actuadores",
+        "description": "Selecciona las luces y/o el relé que controla el área. Se requiere al menos uno.",
+        "data": {
+          "bulbs": "Bombillas inteligentes",
+          "relay": "Relé (interruptor)",
+          "soft_bulbs": "Bombillas perfil suave",
+          "soft_relay": "Relé perfil suave",
+          "monitored_switch": "Interruptor de pared monitorizado",
+          "suspend_entity": "Entidad de suspensión"
+        }
+      },
+      "timings": {
+        "title": "Tiempos y umbrales",
+        "data": {
+          "lux_threshold": "Umbral de lux",
+          "occupancy_timeout": "Tiempo de presencia (s)",
+          "warning_dim_pct": "Atenuación de aviso (%)",
+          "warning_dim_duration": "Duración del aviso (s)",
+          "failsafe_timeout": "Tiempo de seguridad (s)",
+          "no_motion_timeout": "Tiempo sin movimiento (s, 0 = off)",
+          "temp_override_timeout": "Tiempo anulación temporal (s, 0 = nunca)",
+          "perm_override_timeout": "Tiempo anulación permanente (s, 0 = nunca)",
+          "click_time_window": "Ventana de clic (s)",
+          "lux_hysteresis_pct": "Histéresis de lux (%)",
+          "lux_hysteresis_time": "Tiempo de histéresis de lux (s)"
+        }
+      },
+      "profiles": {
+        "title": "Perfiles de brillo",
+        "data": {
+          "profile_mode": "Modo de perfil",
+          "normal_brightness": "Brillo normal (1-255)",
+          "soft_brightness": "Brillo suave (1-255)",
+          "soft_time_start": "Hora de inicio suave",
+          "soft_time_end": "Hora de fin suave",
+          "soft_entity": "Entidad perfil suave",
+          "adaptive_window": "Ventana adaptativa (s)",
+          "adaptive_threshold": "Umbral adaptativo",
+          "adaptive_multiplier": "Multiplicador adaptativo",
+          "adaptive_max_factor": "Factor máximo adaptativo"
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Selecciona al menos un sensor de movimiento; todas las entidades deben existir.",
+      "no_actuator": "Selecciona al menos un actuador (una bombilla o un relé).",
+      "required": "Este campo es obligatorio para el modo de perfil seleccionado."
+    },
+    "abort": { "already_configured": "Esta área ya está configurada." }
+  },
+  "options": {
+    "step": {
+      "sensors": {
+        "title": "Sensores",
+        "data": {
+          "motion_sensors": "Sensores de movimiento",
+          "occupancy_sensor": "Sensor de presencia",
+          "lux_sensor": "Sensor de iluminancia (lux)"
+        }
+      },
+      "actuators": {
+        "title": "Actuadores",
+        "data": {
+          "bulbs": "Bombillas inteligentes",
+          "relay": "Relé (interruptor)",
+          "soft_bulbs": "Bombillas perfil suave",
+          "soft_relay": "Relé perfil suave",
+          "monitored_switch": "Interruptor de pared monitorizado",
+          "suspend_entity": "Entidad de suspensión"
+        }
+      },
+      "timings": {
+        "title": "Tiempos y umbrales",
+        "data": {
+          "lux_threshold": "Umbral de lux",
+          "occupancy_timeout": "Tiempo de presencia (s)",
+          "warning_dim_pct": "Atenuación de aviso (%)",
+          "warning_dim_duration": "Duración del aviso (s)",
+          "failsafe_timeout": "Tiempo de seguridad (s)",
+          "no_motion_timeout": "Tiempo sin movimiento (s, 0 = off)",
+          "temp_override_timeout": "Tiempo anulación temporal (s, 0 = nunca)",
+          "perm_override_timeout": "Tiempo anulación permanente (s, 0 = nunca)",
+          "click_time_window": "Ventana de clic (s)",
+          "lux_hysteresis_pct": "Histéresis de lux (%)",
+          "lux_hysteresis_time": "Tiempo de histéresis de lux (s)"
+        }
+      },
+      "profiles": {
+        "title": "Perfiles de brillo",
+        "data": {
+          "profile_mode": "Modo de perfil",
+          "normal_brightness": "Brillo normal (1-255)",
+          "soft_brightness": "Brillo suave (1-255)",
+          "soft_time_start": "Hora de inicio suave",
+          "soft_time_end": "Hora de fin suave",
+          "soft_entity": "Entidad perfil suave",
+          "adaptive_window": "Ventana adaptativa (s)",
+          "adaptive_threshold": "Umbral adaptativo",
+          "adaptive_multiplier": "Multiplicador adaptativo",
+          "adaptive_max_factor": "Factor máximo adaptativo"
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Selecciona al menos un sensor de movimiento; todas las entidades deben existir.",
+      "no_actuator": "Selecciona al menos un actuador (una bombilla o un relé).",
+      "required": "Este campo es obligatorio para el modo de perfil seleccionado."
+    }
+  },
+  "selector": {
+    "profile_mode": {
+      "options": { "time": "Franja horaria", "entity": "Estado de entidad" }
+    }
+  },
+  "entity": {
+    "light": { "controller": { "name": "Controlador" } },
+    "sensor": {
+      "state": {
+        "name": "Estado",
+        "state": {
+          "idle": "Inactivo",
+          "active": "Automático",
+          "warning": "Aviso",
+          "temp_override": "Manual",
+          "perm_override": "Anulación",
+          "suspended": "Suspendido"
+        }
+      },
+      "profile": {
+        "name": "Perfil",
+        "state": { "normal": "Normal", "soft": "Suave" }
+      },
+      "occupancy_timer": { "name": "Temporizador de presencia" },
+      "warning_timer": { "name": "Temporizador de aviso" },
+      "failsafe_timer": { "name": "Temporizador de seguridad" },
+      "no_motion_timer": { "name": "Temporizador sin movimiento" },
+      "lux_current": { "name": "Lux actuales" },
+      "lux_effective_threshold": { "name": "Umbral de lux efectivo" },
+      "adaptive_factor": { "name": "Factor adaptativo" },
+      "adaptive_count": { "name": "Recuento de activaciones adaptativas" },
+      "effective_timeout": { "name": "Tiempo efectivo" },
+      "click_count": { "name": "Recuento de clics" },
+      "interaction_type": {
+        "name": "Tipo de interacción",
+        "state": { "physical": "Física", "automation": "Automatización", "ui": "UI" }
+      },
+      "acting_user": { "name": "Usuario" },
+      "click_window": { "name": "Ventana de clic" },
+      "last_motion": { "name": "Último movimiento" },
+      "last_manual": { "name": "Última acción manual" }
+    },
+    "number": {
+      "lux_threshold": { "name": "Umbral de lux" },
+      "lux_hysteresis_pct": { "name": "Histéresis de lux" },
+      "lux_hysteresis_time": { "name": "Tiempo de histéresis de lux" },
+      "normal_brightness": { "name": "Brillo normal" },
+      "soft_brightness": { "name": "Brillo suave" },
+      "occupancy_timeout": { "name": "Tiempo de presencia" },
+      "warning_dim_pct": { "name": "Atenuación de aviso" },
+      "warning_dim_duration": { "name": "Duración del aviso" },
+      "failsafe_timeout": { "name": "Tiempo de seguridad" },
+      "no_motion_timeout": { "name": "Tiempo sin movimiento" },
+      "temp_override_timeout": { "name": "Tiempo anulación temporal" },
+      "perm_override_timeout": { "name": "Tiempo anulación permanente" },
+      "click_time_window": { "name": "Ventana de clic" },
+      "adaptive_window": { "name": "Ventana adaptativa" },
+      "adaptive_threshold": { "name": "Umbral adaptativo" },
+      "adaptive_multiplier": { "name": "Multiplicador adaptativo" },
+      "adaptive_max_factor": { "name": "Factor máximo adaptativo" }
+    },
+    "button": {
+      "set_lux_threshold": { "name": "Establecer umbral de lux desde el sensor" }
+    }
+  },
+  "services": {
+    "set_lux_threshold": {
+      "name": "Establecer umbral de lux desde el sensor",
+      "description": "Establece el umbral de lux de un área en la lectura actual de su sensor de lux.",
+      "fields": {
+        "entity_id": {
+          "name": "Objetivo",
+          "description": "La entidad luz controladora del área (o su dispositivo)."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "lux_source_unavailable": {
+      "message": "El sensor de lux no está disponible; no se puede establecer el umbral."
+    },
+    "area_not_found": {
+      "message": "No se encontró ningún área de Light Manager para el objetivo."
+    }
+  },
+  "issues": {
+    "missing_source": {
+      "title": "Entidad de origen de Light Manager eliminada",
+      "description": "La entidad {entity_id} usada por el área {area} ya no existe. Reconfigura el área para seleccionar una de reemplazo."
+    }
+  }
+}

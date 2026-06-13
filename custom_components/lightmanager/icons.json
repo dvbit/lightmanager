@@ -1,0 +1,45 @@
+{
+  "entity": {
+    "sensor": {
+      "state": {
+        "default": "mdi:state-machine",
+        "state": {
+          "idle": "mdi:power-sleep",
+          "active": "mdi:lightbulb-auto",
+          "warning": "mdi:lightbulb-alert",
+          "temp_override": "mdi:hand-back-right",
+          "perm_override": "mdi:lock",
+          "suspended": "mdi:pause-circle"
+        }
+      },
+      "profile": {
+        "default": "mdi:brightness-6",
+        "state": {
+          "normal": "mdi:white-balance-sunny",
+          "soft": "mdi:weather-night"
+        }
+      },
+      "lux_current": { "default": "mdi:brightness-5" },
+      "lux_effective_threshold": { "default": "mdi:brightness-4" },
+      "occupancy_timer": { "default": "mdi:timer-outline" },
+      "warning_timer": { "default": "mdi:timer-alert-outline" },
+      "failsafe_timer": { "default": "mdi:timer-lock-outline" },
+      "no_motion_timer": { "default": "mdi:motion-sensor-off" },
+      "effective_timeout": { "default": "mdi:timer-cog-outline" },
+      "adaptive_factor": { "default": "mdi:chart-bell-curve" },
+      "adaptive_count": { "default": "mdi:counter" },
+      "click_count": { "default": "mdi:gesture-tap" },
+      "interaction_type": { "default": "mdi:gesture-tap-button" },
+      "acting_user": { "default": "mdi:account" },
+      "click_window": { "default": "mdi:timer-sand" },
+      "last_motion": { "default": "mdi:motion-sensor" },
+      "last_manual": { "default": "mdi:hand-back-right-outline" }
+    },
+    "button": {
+      "set_lux_threshold": { "default": "mdi:brightness-auto" }
+    }
+  },
+  "services": {
+    "set_lux_threshold": "mdi:brightness-auto"
+  }
+}

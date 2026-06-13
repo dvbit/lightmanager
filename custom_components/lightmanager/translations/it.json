@@ -1,0 +1,219 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Seleziona area",
+        "description": "Scegli l'area da automatizzare e un nome visualizzato opzionale.",
+        "data": { "area_id": "Area", "name": "Nome visualizzato" }
+      },
+      "sensors": {
+        "title": "Sensori",
+        "description": "Seleziona i sensori di movimento, presenza e luminosità per quest'area.",
+        "data": {
+          "motion_sensors": "Sensori di movimento",
+          "occupancy_sensor": "Sensore di presenza",
+          "lux_sensor": "Sensore di luminosità (lux)"
+        }
+      },
+      "actuators": {
+        "title": "Attuatori",
+        "description": "Seleziona le luci e/o il relè controllati dall'area. Ne serve almeno uno.",
+        "data": {
+          "bulbs": "Lampadine smart",
+          "relay": "Relè (interruttore)",
+          "soft_bulbs": "Lampadine profilo soft",
+          "soft_relay": "Relè profilo soft",
+          "monitored_switch": "Interruttore a parete monitorato",
+          "suspend_entity": "Entità di sospensione"
+        }
+      },
+      "timings": {
+        "title": "Tempi e soglie",
+        "data": {
+          "lux_threshold": "Soglia lux",
+          "occupancy_timeout": "Timeout presenza (s)",
+          "warning_dim_pct": "Attenuazione di avviso (%)",
+          "warning_dim_duration": "Durata avviso (s)",
+          "failsafe_timeout": "Timeout di sicurezza (s)",
+          "no_motion_timeout": "Timeout senza movimento (s, 0 = off)",
+          "temp_override_timeout": "Timeout override temporaneo (s, 0 = mai)",
+          "perm_override_timeout": "Timeout override permanente (s, 0 = mai)",
+          "click_time_window": "Finestra clic (s)",
+          "lux_hysteresis_pct": "Isteresi lux (%)",
+          "lux_hysteresis_time": "Tempo isteresi lux (s)"
+        }
+      },
+      "profiles": {
+        "title": "Profili di luminosità",
+        "data": {
+          "profile_mode": "Modalità profilo",
+          "normal_brightness": "Luminosità normale (1-255)",
+          "soft_brightness": "Luminosità soft (1-255)",
+          "soft_time_start": "Ora inizio soft",
+          "soft_time_end": "Ora fine soft",
+          "soft_entity": "Entità profilo soft",
+          "adaptive_window": "Finestra adattiva (s)",
+          "adaptive_threshold": "Soglia adattiva",
+          "adaptive_multiplier": "Moltiplicatore adattivo",
+          "adaptive_max_factor": "Fattore massimo adattivo"
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Seleziona almeno un sensore di movimento; tutte le entità devono esistere.",
+      "no_actuator": "Seleziona almeno un attuatore (una lampadina o un relè).",
+      "required": "Questo campo è obbligatorio per la modalità profilo selezionata."
+    },
+    "abort": { "already_configured": "Quest'area è già configurata." }
+  },
+  "options": {
+    "step": {
+      "sensors": {
+        "title": "Sensori",
+        "data": {
+          "motion_sensors": "Sensori di movimento",
+          "occupancy_sensor": "Sensore di presenza",
+          "lux_sensor": "Sensore di luminosità (lux)"
+        }
+      },
+      "actuators": {
+        "title": "Attuatori",
+        "data": {
+          "bulbs": "Lampadine smart",
+          "relay": "Relè (interruttore)",
+          "soft_bulbs": "Lampadine profilo soft",
+          "soft_relay": "Relè profilo soft",
+          "monitored_switch": "Interruttore a parete monitorato",
+          "suspend_entity": "Entità di sospensione"
+        }
+      },
+      "timings": {
+        "title": "Tempi e soglie",
+        "data": {
+          "lux_threshold": "Soglia lux",
+          "occupancy_timeout": "Timeout presenza (s)",
+          "warning_dim_pct": "Attenuazione di avviso (%)",
+          "warning_dim_duration": "Durata avviso (s)",
+          "failsafe_timeout": "Timeout di sicurezza (s)",
+          "no_motion_timeout": "Timeout senza movimento (s, 0 = off)",
+          "temp_override_timeout": "Timeout override temporaneo (s, 0 = mai)",
+          "perm_override_timeout": "Timeout override permanente (s, 0 = mai)",
+          "click_time_window": "Finestra clic (s)",
+          "lux_hysteresis_pct": "Isteresi lux (%)",
+          "lux_hysteresis_time": "Tempo isteresi lux (s)"
+        }
+      },
+      "profiles": {
+        "title": "Profili di luminosità",
+        "data": {
+          "profile_mode": "Modalità profilo",
+          "normal_brightness": "Luminosità normale (1-255)",
+          "soft_brightness": "Luminosità soft (1-255)",
+          "soft_time_start": "Ora inizio soft",
+          "soft_time_end": "Ora fine soft",
+          "soft_entity": "Entità profilo soft",
+          "adaptive_window": "Finestra adattiva (s)",
+          "adaptive_threshold": "Soglia adattiva",
+          "adaptive_multiplier": "Moltiplicatore adattivo",
+          "adaptive_max_factor": "Fattore massimo adattivo"
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Seleziona almeno un sensore di movimento; tutte le entità devono esistere.",
+      "no_actuator": "Seleziona almeno un attuatore (una lampadina o un relè).",
+      "required": "Questo campo è obbligatorio per la modalità profilo selezionata."
+    }
+  },
+  "selector": {
+    "profile_mode": {
+      "options": { "time": "Finestra oraria", "entity": "Stato entità" }
+    }
+  },
+  "entity": {
+    "light": { "controller": { "name": "Controllore" } },
+    "sensor": {
+      "state": {
+        "name": "Stato",
+        "state": {
+          "idle": "Inattivo",
+          "active": "Automatico",
+          "warning": "Avviso",
+          "temp_override": "Manuale",
+          "perm_override": "Override",
+          "suspended": "Sospeso"
+        }
+      },
+      "profile": {
+        "name": "Profilo",
+        "state": { "normal": "Normale", "soft": "Soft" }
+      },
+      "occupancy_timer": { "name": "Timer presenza" },
+      "warning_timer": { "name": "Timer avviso" },
+      "failsafe_timer": { "name": "Timer di sicurezza" },
+      "no_motion_timer": { "name": "Timer senza movimento" },
+      "lux_current": { "name": "Lux attuali" },
+      "lux_effective_threshold": { "name": "Soglia lux effettiva" },
+      "adaptive_factor": { "name": "Fattore adattivo" },
+      "adaptive_count": { "name": "Conteggio attivazioni adattive" },
+      "effective_timeout": { "name": "Timeout effettivo" },
+      "click_count": { "name": "Conteggio clic" },
+      "interaction_type": {
+        "name": "Tipo di interazione",
+        "state": { "physical": "Fisica", "automation": "Automazione", "ui": "UI" }
+      },
+      "acting_user": { "name": "Utente" },
+      "click_window": { "name": "Finestra clic" },
+      "last_motion": { "name": "Ultimo movimento" },
+      "last_manual": { "name": "Ultima azione manuale" }
+    },
+    "number": {
+      "lux_threshold": { "name": "Soglia lux" },
+      "lux_hysteresis_pct": { "name": "Isteresi lux" },
+      "lux_hysteresis_time": { "name": "Tempo isteresi lux" },
+      "normal_brightness": { "name": "Luminosità normale" },
+      "soft_brightness": { "name": "Luminosità soft" },
+      "occupancy_timeout": { "name": "Timeout presenza" },
+      "warning_dim_pct": { "name": "Attenuazione di avviso" },
+      "warning_dim_duration": { "name": "Durata avviso" },
+      "failsafe_timeout": { "name": "Timeout di sicurezza" },
+      "no_motion_timeout": { "name": "Timeout senza movimento" },
+      "temp_override_timeout": { "name": "Timeout override temporaneo" },
+      "perm_override_timeout": { "name": "Timeout override permanente" },
+      "click_time_window": { "name": "Finestra clic" },
+      "adaptive_window": { "name": "Finestra adattiva" },
+      "adaptive_threshold": { "name": "Soglia adattiva" },
+      "adaptive_multiplier": { "name": "Moltiplicatore adattivo" },
+      "adaptive_max_factor": { "name": "Fattore massimo adattivo" }
+    },
+    "button": {
+      "set_lux_threshold": { "name": "Imposta soglia lux dal sensore" }
+    }
+  },
+  "services": {
+    "set_lux_threshold": {
+      "name": "Imposta soglia lux dal sensore",
+      "description": "Imposta la soglia lux di un'area sulla lettura attuale del suo sensore lux.",
+      "fields": {
+        "entity_id": {
+          "name": "Destinazione",
+          "description": "L'entità luce controllore dell'area (o il suo dispositivo)."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "lux_source_unavailable": {
+      "message": "Il sensore lux non è disponibile; impossibile impostare la soglia."
+    },
+    "area_not_found": {
+      "message": "Nessuna area Light Manager corrispondente trovata per la destinazione."
+    }
+  },
+  "issues": {
+    "missing_source": {
+      "title": "Entità sorgente di Light Manager rimossa",
+      "description": "L'entità {entity_id} usata dall'area {area} non esiste più. Riconfigura l'area per selezionarne una sostitutiva."
+    }
+  }
+}

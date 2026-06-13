@@ -1,0 +1,14 @@
+# Action contract for lightmanager.set_lux_threshold (contracts/service.md, B-09).
+set_lux_threshold:
+  target:
+    entity:
+      integration: lightmanager
+      domain: light
+  fields:
+    entity_id:
+      required: true
+      example: light.living_room_controller
+      selector:
+        entity:
+          integration: lightmanager
+          domain: light

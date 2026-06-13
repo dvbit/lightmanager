@@ -1,0 +1,150 @@
+# Integration Quality Scale tracking (constitution Article XVII).
+# Target tier: Platinum. status: done | exempt (with comment) | todo
+rules:
+  # --- Bronze --- #
+  config-flow:
+    status: done
+    comment: 5-step config flow + options flow (config_flow.py, FR-054..057).
+  test-before-configure:
+    status: done
+    comment: Motion non-empty + >=1 actuator validated in the flow (B-02).
+  test-before-setup:
+    status: done
+    comment: async_setup_entry raises ConfigEntryNotReady if sources absent (B-03).
+  unique-config-entry:
+    status: done
+    comment: unique_id = area_id; already_configured abort (B-04).
+  entity-unique-id:
+    status: done
+    comment: unique_id = f"{entry_id}_{key}" for every entity (B-05).
+  has-entity-name:
+    status: done
+    comment: has_entity_name + translation_key on all entities (entity.py).
+  runtime-data:
+    status: done
+    comment: AreaEngine stored in entry.runtime_data (B-07).
+  entity-event-setup:
+    status: done
+    comment: Dispatcher subscribed in async_added_to_hass (B-08).
+  action-setup:
+    status: done
+    comment: set_lux_threshold registered in async_setup (B-09).
+  appropriate-polling:
+    status: exempt
+    comment: Event-driven; should_poll = False, no SCAN_INTERVAL (B-10 / research R1).
+  common-modules:
+    status: done
+    comment: All logic in coordinator.py/store.py; platforms are thin (B-11).
+  dependency-transparency:
+    status: done
+    comment: manifest requirements = [] (B-12).
+  brands:
+    status: done
+    comment: brand/icon.png 256x256 (B-14).
+  config-flow-test-coverage:
+    status: done
+    comment: tests/test_config_flow.py covers steps, errors, options (B-13).
+  docs-installation-instructions:
+    status: done
+    comment: README.md / README.it.md install section (B-15).
+  docs-removal-instructions:
+    status: done
+    comment: README removal section (B-17).
+  docs-actions:
+    status: done
+    comment: set_lux_threshold documented (B-18).
+  # --- Silver --- #
+  integration-owner:
+    status: done
+    comment: codeowners in manifest + CODEOWNERS (S-01).
+  config-entry-unloading:
+    status: done
+    comment: async_unload_entry cancels timers/listeners/service (S-02 / FR-066).
+  entity-unavailable:
+    status: done
+    comment: Entities unavailable when a required source is lost (S-03).
+  log-when-unavailable:
+    status: done
+    comment: Log once on loss / once on recovery (S-04).
+  reauthentication-flow:
+    status: exempt
+    comment: No authentication — purely local, no credentials (S-05).
+  action-exceptions:
+    status: done
+    comment: ServiceValidationError on invalid lux source / target (S-06).
+  parallel-updates:
+    status: done
+    comment: PARALLEL_UPDATES = 0 on each platform (S-07).
+  test-coverage:
+    status: done
+    comment: pytest suite targeting >=95% (S-08).
+  docs-configuration-parameters:
+    status: done
+    comment: README params table (S-09/S-10).
+  # --- Gold --- #
+  devices:
+    status: done
+    comment: One DeviceInfo per area groups all entities (G-01).
+  diagnostics:
+    status: done
+    comment: diagnostics.py redacted config + state snapshot (G-06).
+  entity-category:
+    status: done
+    comment: Numbers CONFIG; sensors DIAGNOSTIC (G-07).
+  entity-device-class:
+    status: done
+    comment: Illuminance/duration/timestamp device classes set (G-08).
+  entity-disabled-by-default:
+    status: done
+    comment: Noisy diagnostics disabled by default (G-09).
+  entity-translations:
+    status: done
+    comment: strings.json + 5 translations (G-10).
+  exception-translations:
+    status: done
+    comment: Exception translation keys (G-11).
+  icon-translations:
+    status: done
+    comment: icons.json state-based icons (G-12).
+  reconfiguration-flow:
+    status: done
+    comment: Options flow doubles as reconfigure (G-13).
+  repair-issues:
+    status: done
+    comment: ir.async_create_issue on permanently removed source (G-14).
+  discovery:
+    status: exempt
+    comment: No physical/remote device; area is user-selected (G-02..G-05 / research R1).
+  discovery-update-info:
+    status: exempt
+    comment: No discoverable device (research R1).
+  dynamic-devices:
+    status: exempt
+    comment: One device per config entry; no dynamic device set (research R1).
+  stale-devices:
+    status: exempt
+    comment: Device lifecycle bound to the config entry (research R1).
+  docs-data-update:
+    status: done
+  docs-supported-devices:
+    status: done
+  docs-supported-functions:
+    status: done
+  docs-known-limitations:
+    status: done
+  docs-troubleshooting:
+    status: done
+  docs-use-cases:
+    status: done
+  docs-examples:
+    status: done
+  # --- Platinum --- #
+  strict-typing:
+    status: done
+    comment: mypy --strict in CI (P-01, adapted — .strict-typing is core-only).
+  async-dependency:
+    status: done
+    comment: Fully async; no blocking I/O (P-02).
+  inject-websession:
+    status: exempt
+    comment: No HTTP/network library; local event-driven (P-03 / research R1).

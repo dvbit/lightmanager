@@ -1,0 +1,7 @@
+# Test & quality tooling — runtime deps stay at zero (manifest requirements: []).
+pytest-homeassistant-custom-component>=0.13.0
+pytest>=8.0
+pytest-cov>=5.0
+pytest-asyncio>=0.23
+mypy>=1.11
+ruff>=0.6

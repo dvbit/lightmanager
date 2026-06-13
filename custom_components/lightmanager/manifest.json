@@ -1,0 +1,13 @@
+{
+  "domain": "lightmanager",
+  "name": "Light Manager",
+  "codeowners": ["@nicolareina"],
+  "config_flow": true,
+  "dependencies": ["http", "frontend"],
+  "documentation": "https://github.com/nicolareina/lightmanager",
+  "integration_type": "helper",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/nicolareina/lightmanager/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,219 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bereich auswählen",
+        "description": "Wähle den zu automatisierenden Bereich und einen optionalen Anzeigenamen.",
+        "data": { "area_id": "Bereich", "name": "Anzeigename" }
+      },
+      "sensors": {
+        "title": "Sensoren",
+        "description": "Wähle die Bewegungs-, Anwesenheits- und Helligkeitssensoren für diesen Bereich.",
+        "data": {
+          "motion_sensors": "Bewegungssensoren",
+          "occupancy_sensor": "Anwesenheitssensor",
+          "lux_sensor": "Helligkeitssensor (Lux)"
+        }
+      },
+      "actuators": {
+        "title": "Aktoren",
+        "description": "Wähle die Lichter und/oder das Relais, die der Bereich steuert. Mindestens eines ist erforderlich.",
+        "data": {
+          "bulbs": "Smarte Leuchtmittel",
+          "relay": "Relais (Schalter)",
+          "soft_bulbs": "Leuchtmittel Soft-Profil",
+          "soft_relay": "Relais Soft-Profil",
+          "monitored_switch": "Überwachter Wandschalter",
+          "suspend_entity": "Aussetz-Entität"
+        }
+      },
+      "timings": {
+        "title": "Zeiten & Schwellenwerte",
+        "data": {
+          "lux_threshold": "Lux-Schwelle",
+          "occupancy_timeout": "Anwesenheits-Timeout (s)",
+          "warning_dim_pct": "Warn-Dimmung (%)",
+          "warning_dim_duration": "Warndauer (s)",
+          "failsafe_timeout": "Failsafe-Timeout (s)",
+          "no_motion_timeout": "Timeout ohne Bewegung (s, 0 = aus)",
+          "temp_override_timeout": "Timeout temporäre Übersteuerung (s, 0 = nie)",
+          "perm_override_timeout": "Timeout permanente Übersteuerung (s, 0 = nie)",
+          "click_time_window": "Klickfenster (s)",
+          "lux_hysteresis_pct": "Lux-Hysterese (%)",
+          "lux_hysteresis_time": "Lux-Hysteresezeit (s)"
+        }
+      },
+      "profiles": {
+        "title": "Helligkeitsprofile",
+        "data": {
+          "profile_mode": "Profilmodus",
+          "normal_brightness": "Normale Helligkeit (1-255)",
+          "soft_brightness": "Soft-Helligkeit (1-255)",
+          "soft_time_start": "Soft-Startzeit",
+          "soft_time_end": "Soft-Endzeit",
+          "soft_entity": "Soft-Profil-Entität",
+          "adaptive_window": "Adaptives Fenster (s)",
+          "adaptive_threshold": "Adaptive Schwelle",
+          "adaptive_multiplier": "Adaptiver Multiplikator",
+          "adaptive_max_factor": "Adaptiver Maximalfaktor"
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Wähle mindestens einen Bewegungssensor; alle Entitäten müssen existieren.",
+      "no_actuator": "Wähle mindestens einen Aktor (ein Leuchtmittel oder ein Relais).",
+      "required": "Dieses Feld ist für den gewählten Profilmodus erforderlich."
+    },
+    "abort": { "already_configured": "Dieser Bereich ist bereits konfiguriert." }
+  },
+  "options": {
+    "step": {
+      "sensors": {
+        "title": "Sensoren",
+        "data": {
+          "motion_sensors": "Bewegungssensoren",
+          "occupancy_sensor": "Anwesenheitssensor",
+          "lux_sensor": "Helligkeitssensor (Lux)"
+        }
+      },
+      "actuators": {
+        "title": "Aktoren",
+        "data": {
+          "bulbs": "Smarte Leuchtmittel",
+          "relay": "Relais (Schalter)",
+          "soft_bulbs": "Leuchtmittel Soft-Profil",
+          "soft_relay": "Relais Soft-Profil",
+          "monitored_switch": "Überwachter Wandschalter",
+          "suspend_entity": "Aussetz-Entität"
+        }
+      },
+      "timings": {
+        "title": "Zeiten & Schwellenwerte",
+        "data": {
+          "lux_threshold": "Lux-Schwelle",
+          "occupancy_timeout": "Anwesenheits-Timeout (s)",
+          "warning_dim_pct": "Warn-Dimmung (%)",
+          "warning_dim_duration": "Warndauer (s)",
+          "failsafe_timeout": "Failsafe-Timeout (s)",
+          "no_motion_timeout": "Timeout ohne Bewegung (s, 0 = aus)",
+          "temp_override_timeout": "Timeout temporäre Übersteuerung (s, 0 = nie)",
+          "perm_override_timeout": "Timeout permanente Übersteuerung (s, 0 = nie)",
+          "click_time_window": "Klickfenster (s)",
+          "lux_hysteresis_pct": "Lux-Hysterese (%)",
+          "lux_hysteresis_time": "Lux-Hysteresezeit (s)"
+        }
+      },
+      "profiles": {
+        "title": "Helligkeitsprofile",
+        "data": {
+          "profile_mode": "Profilmodus",
+          "normal_brightness": "Normale Helligkeit (1-255)",
+          "soft_brightness": "Soft-Helligkeit (1-255)",
+          "soft_time_start": "Soft-Startzeit",
+          "soft_time_end": "Soft-Endzeit",
+          "soft_entity": "Soft-Profil-Entität",
+          "adaptive_window": "Adaptives Fenster (s)",
+          "adaptive_threshold": "Adaptive Schwelle",
+          "adaptive_multiplier": "Adaptiver Multiplikator",
+          "adaptive_max_factor": "Adaptiver Maximalfaktor"
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Wähle mindestens einen Bewegungssensor; alle Entitäten müssen existieren.",
+      "no_actuator": "Wähle mindestens einen Aktor (ein Leuchtmittel oder ein Relais).",
+      "required": "Dieses Feld ist für den gewählten Profilmodus erforderlich."
+    }
+  },
+  "selector": {
+    "profile_mode": {
+      "options": { "time": "Zeitfenster", "entity": "Entitätszustand" }
+    }
+  },
+  "entity": {
+    "light": { "controller": { "name": "Steuerung" } },
+    "sensor": {
+      "state": {
+        "name": "Zustand",
+        "state": {
+          "idle": "Inaktiv",
+          "active": "Automatisch",
+          "warning": "Warnung",
+          "temp_override": "Manuell",
+          "perm_override": "Übersteuerung",
+          "suspended": "Ausgesetzt"
+        }
+      },
+      "profile": {
+        "name": "Profil",
+        "state": { "normal": "Normal", "soft": "Soft" }
+      },
+      "occupancy_timer": { "name": "Anwesenheits-Timer" },
+      "warning_timer": { "name": "Warn-Timer" },
+      "failsafe_timer": { "name": "Failsafe-Timer" },
+      "no_motion_timer": { "name": "Timer ohne Bewegung" },
+      "lux_current": { "name": "Aktuelle Lux" },
+      "lux_effective_threshold": { "name": "Effektive Lux-Schwelle" },
+      "adaptive_factor": { "name": "Adaptiver Faktor" },
+      "adaptive_count": { "name": "Adaptive Aktivierungsanzahl" },
+      "effective_timeout": { "name": "Effektives Timeout" },
+      "click_count": { "name": "Klickanzahl" },
+      "interaction_type": {
+        "name": "Interaktionstyp",
+        "state": { "physical": "Physisch", "automation": "Automatisierung", "ui": "UI" }
+      },
+      "acting_user": { "name": "Benutzer" },
+      "click_window": { "name": "Klickfenster" },
+      "last_motion": { "name": "Letzte Bewegung" },
+      "last_manual": { "name": "Letzte manuelle Aktion" }
+    },
+    "number": {
+      "lux_threshold": { "name": "Lux-Schwelle" },
+      "lux_hysteresis_pct": { "name": "Lux-Hysterese" },
+      "lux_hysteresis_time": { "name": "Lux-Hysteresezeit" },
+      "normal_brightness": { "name": "Normale Helligkeit" },
+      "soft_brightness": { "name": "Soft-Helligkeit" },
+      "occupancy_timeout": { "name": "Anwesenheits-Timeout" },
+      "warning_dim_pct": { "name": "Warn-Dimmung" },
+      "warning_dim_duration": { "name": "Warndauer" },
+      "failsafe_timeout": { "name": "Failsafe-Timeout" },
+      "no_motion_timeout": { "name": "Timeout ohne Bewegung" },
+      "temp_override_timeout": { "name": "Timeout temporäre Übersteuerung" },
+      "perm_override_timeout": { "name": "Timeout permanente Übersteuerung" },
+      "click_time_window": { "name": "Klickfenster" },
+      "adaptive_window": { "name": "Adaptives Fenster" },
+      "adaptive_threshold": { "name": "Adaptive Schwelle" },
+      "adaptive_multiplier": { "name": "Adaptiver Multiplikator" },
+      "adaptive_max_factor": { "name": "Adaptiver Maximalfaktor" }
+    },
+    "button": {
+      "set_lux_threshold": { "name": "Lux-Schwelle vom Sensor setzen" }
+    }
+  },
+  "services": {
+    "set_lux_threshold": {
+      "name": "Lux-Schwelle vom Sensor setzen",
+      "description": "Setzt die Lux-Schwelle eines Bereichs auf den aktuellen Wert seines Lux-Sensors.",
+      "fields": {
+        "entity_id": {
+          "name": "Ziel",
+          "description": "Die Steuerungs-Lichtentität des Bereichs (oder dessen Gerät)."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "lux_source_unavailable": {
+      "message": "Der Lux-Sensor ist nicht verfügbar; die Schwelle kann nicht gesetzt werden."
+    },
+    "area_not_found": {
+      "message": "Kein passender Light-Manager-Bereich für das Ziel gefunden."
+    }
+  },
+  "issues": {
+    "missing_source": {
+      "title": "Light-Manager-Quellentität entfernt",
+      "description": "Die von Bereich {area} verwendete Entität {entity_id} existiert nicht mehr. Konfiguriere den Bereich neu, um eine Ersatzentität zu wählen."
+    }
+  }
+}

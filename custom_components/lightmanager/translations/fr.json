@@ -1,0 +1,219 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sélectionner une zone",
+        "description": "Choisissez la zone à automatiser et un nom d'affichage facultatif.",
+        "data": { "area_id": "Zone", "name": "Nom d'affichage" }
+      },
+      "sensors": {
+        "title": "Capteurs",
+        "description": "Sélectionnez les capteurs de mouvement, de présence et de luminosité de cette zone.",
+        "data": {
+          "motion_sensors": "Capteurs de mouvement",
+          "occupancy_sensor": "Capteur de présence",
+          "lux_sensor": "Capteur de luminosité (lux)"
+        }
+      },
+      "actuators": {
+        "title": "Actionneurs",
+        "description": "Sélectionnez les lumières et/ou le relais contrôlés par la zone. Au moins un est requis.",
+        "data": {
+          "bulbs": "Ampoules connectées",
+          "relay": "Relais (interrupteur)",
+          "soft_bulbs": "Ampoules profil doux",
+          "soft_relay": "Relais profil doux",
+          "monitored_switch": "Interrupteur mural surveillé",
+          "suspend_entity": "Entité de suspension"
+        }
+      },
+      "timings": {
+        "title": "Délais et seuils",
+        "data": {
+          "lux_threshold": "Seuil lux",
+          "occupancy_timeout": "Délai de présence (s)",
+          "warning_dim_pct": "Atténuation d'avertissement (%)",
+          "warning_dim_duration": "Durée d'avertissement (s)",
+          "failsafe_timeout": "Délai de sécurité (s)",
+          "no_motion_timeout": "Délai sans mouvement (s, 0 = off)",
+          "temp_override_timeout": "Délai dérogation temporaire (s, 0 = jamais)",
+          "perm_override_timeout": "Délai dérogation permanente (s, 0 = jamais)",
+          "click_time_window": "Fenêtre de clic (s)",
+          "lux_hysteresis_pct": "Hystérésis lux (%)",
+          "lux_hysteresis_time": "Temps d'hystérésis lux (s)"
+        }
+      },
+      "profiles": {
+        "title": "Profils de luminosité",
+        "data": {
+          "profile_mode": "Mode de profil",
+          "normal_brightness": "Luminosité normale (1-255)",
+          "soft_brightness": "Luminosité douce (1-255)",
+          "soft_time_start": "Heure de début du mode doux",
+          "soft_time_end": "Heure de fin du mode doux",
+          "soft_entity": "Entité profil doux",
+          "adaptive_window": "Fenêtre adaptative (s)",
+          "adaptive_threshold": "Seuil adaptatif",
+          "adaptive_multiplier": "Multiplicateur adaptatif",
+          "adaptive_max_factor": "Facteur maximal adaptatif"
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Sélectionnez au moins un capteur de mouvement ; toutes les entités doivent exister.",
+      "no_actuator": "Sélectionnez au moins un actionneur (une ampoule ou un relais).",
+      "required": "Ce champ est requis pour le mode de profil sélectionné."
+    },
+    "abort": { "already_configured": "Cette zone est déjà configurée." }
+  },
+  "options": {
+    "step": {
+      "sensors": {
+        "title": "Capteurs",
+        "data": {
+          "motion_sensors": "Capteurs de mouvement",
+          "occupancy_sensor": "Capteur de présence",
+          "lux_sensor": "Capteur de luminosité (lux)"
+        }
+      },
+      "actuators": {
+        "title": "Actionneurs",
+        "data": {
+          "bulbs": "Ampoules connectées",
+          "relay": "Relais (interrupteur)",
+          "soft_bulbs": "Ampoules profil doux",
+          "soft_relay": "Relais profil doux",
+          "monitored_switch": "Interrupteur mural surveillé",
+          "suspend_entity": "Entité de suspension"
+        }
+      },
+      "timings": {
+        "title": "Délais et seuils",
+        "data": {
+          "lux_threshold": "Seuil lux",
+          "occupancy_timeout": "Délai de présence (s)",
+          "warning_dim_pct": "Atténuation d'avertissement (%)",
+          "warning_dim_duration": "Durée d'avertissement (s)",
+          "failsafe_timeout": "Délai de sécurité (s)",
+          "no_motion_timeout": "Délai sans mouvement (s, 0 = off)",
+          "temp_override_timeout": "Délai dérogation temporaire (s, 0 = jamais)",
+          "perm_override_timeout": "Délai dérogation permanente (s, 0 = jamais)",
+          "click_time_window": "Fenêtre de clic (s)",
+          "lux_hysteresis_pct": "Hystérésis lux (%)",
+          "lux_hysteresis_time": "Temps d'hystérésis lux (s)"
+        }
+      },
+      "profiles": {
+        "title": "Profils de luminosité",
+        "data": {
+          "profile_mode": "Mode de profil",
+          "normal_brightness": "Luminosité normale (1-255)",
+          "soft_brightness": "Luminosité douce (1-255)",
+          "soft_time_start": "Heure de début du mode doux",
+          "soft_time_end": "Heure de fin du mode doux",
+          "soft_entity": "Entité profil doux",
+          "adaptive_window": "Fenêtre adaptative (s)",
+          "adaptive_threshold": "Seuil adaptatif",
+          "adaptive_multiplier": "Multiplicateur adaptatif",
+          "adaptive_max_factor": "Facteur maximal adaptatif"
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Sélectionnez au moins un capteur de mouvement ; toutes les entités doivent exister.",
+      "no_actuator": "Sélectionnez au moins un actionneur (une ampoule ou un relais).",
+      "required": "Ce champ est requis pour le mode de profil sélectionné."
+    }
+  },
+  "selector": {
+    "profile_mode": {
+      "options": { "time": "Plage horaire", "entity": "État d'entité" }
+    }
+  },
+  "entity": {
+    "light": { "controller": { "name": "Contrôleur" } },
+    "sensor": {
+      "state": {
+        "name": "État",
+        "state": {
+          "idle": "Inactif",
+          "active": "Automatique",
+          "warning": "Avertissement",
+          "temp_override": "Manuel",
+          "perm_override": "Dérogation",
+          "suspended": "Suspendu"
+        }
+      },
+      "profile": {
+        "name": "Profil",
+        "state": { "normal": "Normal", "soft": "Doux" }
+      },
+      "occupancy_timer": { "name": "Minuteur de présence" },
+      "warning_timer": { "name": "Minuteur d'avertissement" },
+      "failsafe_timer": { "name": "Minuteur de sécurité" },
+      "no_motion_timer": { "name": "Minuteur sans mouvement" },
+      "lux_current": { "name": "Lux actuels" },
+      "lux_effective_threshold": { "name": "Seuil lux effectif" },
+      "adaptive_factor": { "name": "Facteur adaptatif" },
+      "adaptive_count": { "name": "Nombre d'activations adaptatives" },
+      "effective_timeout": { "name": "Délai effectif" },
+      "click_count": { "name": "Nombre de clics" },
+      "interaction_type": {
+        "name": "Type d'interaction",
+        "state": { "physical": "Physique", "automation": "Automatisation", "ui": "UI" }
+      },
+      "acting_user": { "name": "Utilisateur" },
+      "click_window": { "name": "Fenêtre de clic" },
+      "last_motion": { "name": "Dernier mouvement" },
+      "last_manual": { "name": "Dernière action manuelle" }
+    },
+    "number": {
+      "lux_threshold": { "name": "Seuil lux" },
+      "lux_hysteresis_pct": { "name": "Hystérésis lux" },
+      "lux_hysteresis_time": { "name": "Temps d'hystérésis lux" },
+      "normal_brightness": { "name": "Luminosité normale" },
+      "soft_brightness": { "name": "Luminosité douce" },
+      "occupancy_timeout": { "name": "Délai de présence" },
+      "warning_dim_pct": { "name": "Atténuation d'avertissement" },
+      "warning_dim_duration": { "name": "Durée d'avertissement" },
+      "failsafe_timeout": { "name": "Délai de sécurité" },
+      "no_motion_timeout": { "name": "Délai sans mouvement" },
+      "temp_override_timeout": { "name": "Délai dérogation temporaire" },
+      "perm_override_timeout": { "name": "Délai dérogation permanente" },
+      "click_time_window": { "name": "Fenêtre de clic" },
+      "adaptive_window": { "name": "Fenêtre adaptative" },
+      "adaptive_threshold": { "name": "Seuil adaptatif" },
+      "adaptive_multiplier": { "name": "Multiplicateur adaptatif" },
+      "adaptive_max_factor": { "name": "Facteur maximal adaptatif" }
+    },
+    "button": {
+      "set_lux_threshold": { "name": "Définir le seuil lux depuis le capteur" }
+    }
+  },
+  "services": {
+    "set_lux_threshold": {
+      "name": "Définir le seuil lux depuis le capteur",
+      "description": "Définit le seuil lux d'une zone sur la lecture actuelle de son capteur lux.",
+      "fields": {
+        "entity_id": {
+          "name": "Cible",
+          "description": "L'entité lumière contrôleur de la zone (ou son appareil)."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "lux_source_unavailable": {
+      "message": "Le capteur lux est indisponible ; impossible de définir le seuil."
+    },
+    "area_not_found": {
+      "message": "Aucune zone Light Manager correspondante trouvée pour la cible."
+    }
+  },
+  "issues": {
+    "missing_source": {
+      "title": "Entité source de Light Manager supprimée",
+      "description": "L'entité {entity_id} utilisée par la zone {area} n'existe plus. Reconfigurez la zone pour en choisir une autre."
+    }
+  }
+}

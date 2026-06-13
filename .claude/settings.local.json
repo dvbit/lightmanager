@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 *)",
+      "Bash(.specify/scripts/bash/check-prerequisites.sh *)",
+      "Bash(.specify/scripts/bash/setup-plan.sh *)",
+      "Bash(.specify/scripts/bash/setup-tasks.sh --json)",
+      "Bash(grep -nE \"^#{1,3} |Article [IVXL]+\" .specify/memory/constitution.md)",
+      "Bash(bash *)",
+      "Bash(ruff check *)",
+      "Bash(ruff format *)"
+    ]
+  }
+}
